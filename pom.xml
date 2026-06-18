@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.0.6</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+	<groupId>com.example</groupId>
+	<artifactId>test-nodo</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name/>
+	<description/>
+	<url/>
+	<licenses>
+		<license/>
+	</licenses>
+	<developers>
+		<developer/>
+	</developers>
+	<scm>
+		<connection/>
+		<developerConnection/>
+		<tag/>
+		<url/>
+	</scm>
+	<properties>
+		<java.version>17</java.version>
+
+        <mapstruct.version>1.6.3</mapstruct.version>
+
+        <!-- Version lombok-mapstruct-binding -->
+        <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
+	</properties>
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+
+        <!-- Web starter: dùng để viết REST API.
+            Có Spring MVC, Jackson JSON, embedded Tomcat.
+            Dùng được @RestController, @GetMapping, @PostMapping, @RequestBody... -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Spring Data JPA + Hibernate.
+             Dùng Entity, Repository, JpaRepository, EntityManager... -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!-- Bean Validation.
+             Dùng @Valid, @NotNull, @NotBlank, @Size, @Email... -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- JDBC starter.
+             Chỉ cần nếu bạn có dùng JdbcTemplate hoặc code JDBC thuần.
+             Nếu chỉ dùng JPA thì có thể xóa dependency này. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
+        </dependency>
+
+        <!-- Driver MariaDB.
+             scope runtime vì lúc compile không cần,
+             nhưng lúc chạy app cần driver để kết nối database. -->
+        <dependency>
+            <groupId>org.mariadb.jdbc</groupId>
+            <artifactId>mariadb-java-client</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- MapStruct chính.
+             Dependency này giúp bạn import được:
+             @Mapper, @Mapping, @MappingTarget...
+             Đây là thư viện bạn dùng khi viết code mapper. -->
+        <dependency>
+            <groupId>org.mapstruct</groupId>
+            <artifactId>mapstruct</artifactId>
+            <version>${mapstruct.version}</version>
+        </dependency>
+
+        <!-- Actuator.
+             Dùng để theo dõi trạng thái app:
+             /actuator/health, /actuator/info, metrics... -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- Test starter.
+             Chỉ dùng trong test: JUnit, Mockito, AssertJ, SpringBootTest... -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Export Excel -->
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>5.4.1</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+
+            <!-- Maven Compiler Plugin.
+                 Cấu hình compiler và annotation processor.
+                 Annotation processor là những thư viện chạy lúc compile
+                 để sinh code tự động, ví dụ:
+                 - Lombok sinh getter/setter
+                 - MapStruct sinh class mapper implementation -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+
+                <configuration>
+                    <!-- Nói Maven compile bằng Java version trong properties -->
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
+
+                    <!-- Danh sách annotation processor chạy lúc compile -->
+                    <annotationProcessorPaths>
+
+                        <!-- Lombok processor.
+                             Bắt buộc nếu bạn dùng Lombok trong entity/dto. -->
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </path>
+
+                        <!-- Binding giữa Lombok và MapStruct.
+                             Giúp MapStruct đọc đúng getter/setter do Lombok sinh ra. -->
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok-mapstruct-binding</artifactId>
+                            <version>${lombok-mapstruct-binding.version}</version>
+                        </path>
+
+                        <!-- MapStruct processor.
+                             Dùng để sinh implementation cho interface mapper.
+                             Ví dụ bạn viết CustomerMapper,
+                             nó sẽ sinh CustomerMapperImpl trong target/generated-sources. -->
+                        <path>
+                            <groupId>org.mapstruct</groupId>
+                            <artifactId>mapstruct-processor</artifactId>
+                            <version>${mapstruct.version}</version>
+                        </path>
+
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.12</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Spring Boot Maven Plugin.
+                 Dùng để chạy app bằng:
+                 mvn spring-boot:run
+
+                 Và build file jar chạy được bằng:
+                 java -jar target/exhibition-0.0.1-SNAPSHOT.jar -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+
+                <!-- Loại Lombok ra khỏi file jar cuối cùng.
+                     Vì Lombok chỉ cần lúc compile, không cần lúc runtime. -->
+                <configuration>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+
+        </plugins>
+    </build>
+
+
+</project>
